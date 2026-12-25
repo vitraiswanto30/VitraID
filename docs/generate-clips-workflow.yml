@@ -1,0 +1,37 @@
+name: Generate AI clips
+
+# AI clip generation scaffold. GitHub has no built-in video model, so
+# this workflow calls an external video-generation API. It needs the
+# provider API key stored as a repository secret (Settings > Secrets):
+#   VIDEO_API_KEY   - key for the chosen provider
+#   VIDEO_API_URL   - provider endpoint (optional, provider-specific)
+# Without the secret the job stops with a clear message; it never
+# fabricates clips. Prompts come from production/<project>/clip-prompts.md
+# Language rule: Vitra ID = Bahasa Indonesia, The Real Side = English.
+# Quality floor: 720HD (720x1280 vertical / 1280x720 landscape).
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        required: true
+        type: choice
+        options: [vitra-id, the-real-side]
+      project:
+        required: true
+        type: string
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate clips from prompts
+        env:
+          VIDEO_API_KEY: ${{ secrets.VIDEO_API_KEY }}
+          VIDEO_API_URL: ${{ secrets.VIDEO_API_URL }}
+        run: bash scripts/generate-clips.sh "${{ inputs.channel }}" "${{ inputs.project }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-clips
+          path: out/clips/
