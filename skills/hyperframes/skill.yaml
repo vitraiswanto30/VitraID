@@ -1,0 +1,5 @@
+name: "hyperframes"
+title: "HyperFrames HTML Video"
+description: "Turn HTML, CSS, media and seekable animations into deterministic MP4 video with the HyperFrames CLI."
+category: "Media"
+include_in_prompt: false

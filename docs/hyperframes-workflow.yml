@@ -1,0 +1,22 @@
+name: HyperFrames render (tanpa API key)
+on:
+  workflow_dispatch:
+    inputs:
+      project: {description: "folder komposisi di hyperframes/", required: true}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Install ffmpeg + HyperFrames
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          npx -y hyperframes --version || true
+      - name: Render
+        run: npx -y hyperframes render "hyperframes/${{ inputs.project }}" || echo "cek struktur komposisi"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "hyperframes-${{ inputs.project }}", path: "**/*.mp4", if-no-files-found: ignore}
