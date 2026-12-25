@@ -12,3 +12,11 @@ lossless stream-copy, and the caveman terse mode.
 | `skills/remotion` | Programmatic video composition |
 | `skills/streamcopy` | Lossless remux/trim/concat, bit-identical audio copies |
 | `skills/caveman` | Terse communication mode |
+
+## Language rule
+
+- **Vitra ID (@VitraIDHorror): always Bahasa Indonesia** — narration,
+  subtitles, titles, descriptions, captions and comments.
+- **The Real Side: always English** — narration, subtitles, titles,
+  descriptions, captions and comments.
+- Never mix the two.
