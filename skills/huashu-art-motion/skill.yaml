@@ -1,0 +1,5 @@
+name: "huashu-art-motion"
+title: "Huashu Art Motion"
+description: "Upstream skill that turns art styles and explainer narration into code-drawn animated video with QA gates."
+category: "Media"
+include_in_prompt: false

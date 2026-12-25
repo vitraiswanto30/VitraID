@@ -18,6 +18,10 @@ stream-copy, and the caveman terse mode.
 | `skills/hyperframes` | HTML/CSS compositions rendered to deterministic MP4 |
 | `skills/gsap` | Seekable GSAP timelines for hooks, captions and overlays |
 | `skills/auto-editor` | Cut silence and dead air from long recordings |
+| `skills/motion-skills` | Upstream iart-ai motion-graphics skill pack (pointer + install) |
+| `skills/ghost-editor` | Upstream talking-head reel editor skill (pointer + install) |
+| `skills/huashu-art-motion` | Upstream art-style and explainer animation skill (pointer + install) |
+| `skills/take-one` | Upstream one-line launch/ad/music video skill (pointer + install) |
 | `skills/streamcopy` | Lossless remux/trim/concat, bit-identical audio copies |
 | `skills/caveman` | Terse communication mode |
 

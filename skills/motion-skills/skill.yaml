@@ -1,0 +1,5 @@
+name: "motion-skills"
+title: "Motion Skills (iart-ai)"
+description: "Upstream pack of motion-graphics agent skills: explainers, chart animation, lower thirds, Remotion and canvas video."
+category: "Media"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: "ghost-editor"
+title: "Ghost Editor"
+description: "Upstream skill that edits raw talking-head recordings into finished vertical reels with captions and motion graphics."
+category: "Media"
+include_in_prompt: false

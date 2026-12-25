@@ -1,0 +1,5 @@
+name: "take-one"
+title: "Take One"
+description: "Upstream skill that turns one line into a finished launch video, ad or music video rendered from code."
+category: "Media"
+include_in_prompt: false
