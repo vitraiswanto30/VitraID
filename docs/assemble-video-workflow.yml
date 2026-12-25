@@ -27,10 +27,15 @@ on:
 jobs:
   assemble:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PRESET: ultrafast
     steps:
       - uses: actions/checkout@v4
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Cek ffmpeg (install hanya bila belum ada)
+        run: |
+          if command -v ffmpeg >/dev/null; then echo "ffmpeg sudah ada, lewati apt";
+          else sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; fi
       - name: Assemble and check
         run: bash scripts/assemble.sh "${{ inputs.channel }}" "${{ inputs.project }}" "${{ inputs.orientation }}"
       - name: Upload assembled video
