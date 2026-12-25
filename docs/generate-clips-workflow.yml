@@ -35,3 +35,7 @@ jobs:
         with:
           name: generated-clips
           path: out/clips/
+
+# Provider: Google AI Studio (Gemini Omni) via VIDEO_API_KEY secret.
+# Free tier limit 0 for video; needs paid tier key. Alternative free:
+# CLōD (3 videos/day) - replace secret and scripts/generate-clips.sh endpoint.
