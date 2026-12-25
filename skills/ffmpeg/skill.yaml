@@ -1,0 +1,5 @@
+name: "ffmpeg"
+title: "FFmpeg Video Toolkit"
+description: "Probe, cut, assemble, subtitle, crop and level video and audio with ffmpeg, verified in this workspace."
+category: "Media"
+include_in_prompt: false

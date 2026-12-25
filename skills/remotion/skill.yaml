@@ -1,0 +1,5 @@
+name: "remotion"
+title: "Remotion Video Projects"
+description: "Scaffold, write and render code-driven video projects with Remotion, using compositions that are pure functions of the frame."
+category: "Media"
+include_in_prompt: false

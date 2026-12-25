@@ -1,0 +1,3 @@
+name: ai-clip-generation
+version: 1.0.0
+description: Scene-by-scene AI video clip generation with character consistency and frame checks.

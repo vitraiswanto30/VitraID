@@ -1,0 +1,5 @@
+name: "caveman"
+title: "Caveman Terse Voice"
+description: "Answer in a terse caveman voice with every technical fact kept, when the user asks for caveman mode, until they say stop."
+category: "Work and knowledge"
+include_in_prompt: false

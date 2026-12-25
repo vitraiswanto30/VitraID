@@ -1,0 +1,3 @@
+name: streamcopy
+version: 1.0.0
+description: Lossless ffmpeg stream-copy remux/trim/concat/upload copies with bit-identical audio.
