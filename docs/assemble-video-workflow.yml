@@ -1,0 +1,40 @@
+name: Assemble video (720HD minimum)
+
+# Assembly + checks only. AI clip generation stays in Muse; clips and
+# narration are provided as inputs (release assets or workflow artifacts
+# from a previous step) and assembled here with ffmpeg.
+# Language rule: Vitra ID (@VitraIDHorror) = Bahasa Indonesia,
+# The Real Side = English. Never mix.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "vitra-id (Bahasa Indonesia) or the-real-side (English)"
+        required: true
+        type: choice
+        options: [vitra-id, the-real-side]
+      project:
+        description: "Project folder under production/, e.g. vitra-id/episode11"
+        required: true
+        type: string
+      orientation:
+        description: "vertical 1080x1920 or landscape 1920x1080"
+        required: true
+        type: choice
+        options: [vertical, landscape]
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Assemble and check
+        run: bash scripts/assemble.sh "${{ inputs.channel }}" "${{ inputs.project }}" "${{ inputs.orientation }}"
+      - name: Upload assembled video
+        uses: actions/upload-artifact@v4
+        with:
+          name: assembled-video
+          path: out/
