@@ -1,0 +1,36 @@
+name: Generate AI clips
+
+# Free-tier AI video generation via Hugging Face Inference API.
+# Model + endpoint are read from production/model-config.json so the
+# model can be swapped without editing this workflow.
+# Requires repo secret: HF_TOKEN (Settings > Secrets and variables >
+# Actions > New repository secret). Never hardcode tokens here.
+# Language rule: Vitra ID (@VitraIDHorror) = Bahasa Indonesia,
+# The Real Side = English. Never mix.
+# Quality rule: 720HD minimum on every final video.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        required: true
+        type: choice
+        options: [vitra-id, the-real-side]
+      project:
+        required: true
+        type: string
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate clips
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: bash scripts/generate_clips.sh "${{ inputs.channel }}" "${{ inputs.project }}"
+      - name: Upload clips
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-clips
+          path: out/clips/
