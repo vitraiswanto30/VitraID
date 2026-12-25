@@ -1,0 +1,24 @@
+name: Render video (tanpa API key)
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: "vitra-id / the-real-side", required: true, default: "vitra-id"}
+      project: {description: "mis. episode11", required: true}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cek ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Animasi storyboard jadi scene
+        run: bash scripts/storyboard-to-scenes.sh "production/${{ inputs.channel }}/${{ inputs.project }}/storyboard.png" work/scenes 5 8
+      - name: Assemble
+        run: |
+          mkdir -p out
+          for f in work/scenes/clip*.mp4; do echo "file '$PWD/$f'"; done > work/list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i work/list.txt -c copy out/final.mp4
+          ffprobe -v error -show_entries stream=width,height,codec_type -of csv out/final.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "final-${{ inputs.channel }}-${{ inputs.project }}", path: out/final.mp4}
