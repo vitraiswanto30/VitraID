@@ -45,3 +45,14 @@
 - Build a deterministic HTML and animation video without React or a bundler using [HyperFrames](~/workspace/custom-skills/hyperframes/SKILL.md) when plain HTML files and a paused timeline fit the job better.
 
 - Drive frame by frame animation inside HTML compositions with [GSAP](~/workspace/custom-skills/gsap_skill/SKILL.md) using paused timelines that can be seeked to any time.
+
+## Fast render (shorten render time)
+- Render stills/preview at half resolution and lower fps for checks;
+  full 1080x1920/1920x1080 only for the final.
+- Use `--concurrency` matched to CPU cores; frames are independent.
+- Pre-render static layers (backgrounds, title cards) once as images
+  and composite, instead of recomputing them every frame.
+- Avoid per-frame filters/blur over full frame; bake effects into assets.
+- Cache: reuse rendered segments whose props did not change.
+- Prefer ffmpeg assembly for simple concat/subtitle work; Remotion only
+  where programmatic composition is actually needed.

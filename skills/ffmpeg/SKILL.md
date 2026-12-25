@@ -51,3 +51,20 @@
 - Cut silence and dead air with [Auto Editor](~/workspace/custom-skills/auto_editor/SKILL.md) when the job is trimming a long recording rather than precise beat assembly.
 
 - Transcribe spoken words with timestamps using [Whisper.cpp](~/workspace/custom-skills/whisper_cpp/SKILL.md) when subtitle cues must follow real speech instead of planned times.
+
+## Fast render (shorten render time)
+- Encode once: build the final filter graph in a single ffmpeg pass
+  (scale/crop + subtitles + loudnorm) instead of intermediate renders.
+- x264 preset by purpose: `veryfast` for drafts/checks, `medium` only
+  for the final master; CRF 18-20. Preset changes speed far more than
+  visible quality at these sizes.
+- Stream-copy whenever possible (see streamcopy skill): concat, remux
+  and trims with `-c copy` are instant; re-encode only the stream that
+  actually changes (video filter => `-c:a copy`).
+- Parallelise per-clip normalisation (one process per clip, capped at
+  CPU cores) instead of sequential; clips are independent.
+- Scale early: downscale to target size in the first filter so every
+  later filter works on fewer pixels; never upscale intermediates.
+- Two-pass only for strict bitrate targets; single-pass CRF otherwise.
+- Cache normalised clips keyed by input hash; re-runs reuse them.
+- `-movflags +faststart` last (metadata move, no re-encode).

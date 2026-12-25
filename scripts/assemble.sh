@@ -11,13 +11,15 @@ if [ "$ORIENTATION" = vertical ]; then W=1080; H=1920; else W=1920; H=1080; fi
 
 # Normalise every clip to the master size, preserving aspect (no stretch):
 # scale to cover, centre-crop. Minimum 720HD by construction.
-i=0; : > out/list.txt
-for clip in inputs/clips/clip*.mp4; do
-  i=$((i+1)); printf -v n "%02d" "$i"
-  ffmpeg -y -i "$clip" -vf "scale=$W:$H:force_original_aspect_ratio=increase,crop=$W:$H,setsar=1,fps=30" \
-    -c:v libx264 -crf 18 -preset medium -an "out/norm$n.mp4"
-  echo "file 'norm$n.mp4'" >> out/list.txt
-done
+# Parallel per-clip normalisation (clips are independent), preset via
+# PRESET env (veryfast = draft/check, medium = final master).
+PRESET="${PRESET:-veryfast}"
+export W H PRESET
+ls inputs/clips/clip*.mp4 | nl -w2 -nrz | xargs -P "$(nproc)" -I{} sh -c '
+  set -- {}; n="$1"; clip="$2"
+  ffmpeg -y -v error -i "$clip" -vf "scale=$W:$H:force_original_aspect_ratio=increase,crop=$W:$H,setsar=1,fps=30" \
+    -c:v libx264 -crf 18 -preset "$PRESET" -an "out/norm$n.mp4"'
+ls out/norm*.mp4 | sed "s|out/|file '|;s|$|'|" > out/list.txt
 ffmpeg -y -f concat -safe 0 -i out/list.txt -c copy out/video-only.mp4
 
 # Mix narration at -16 LUFS; burn subtitles when provided.
@@ -25,7 +27,7 @@ SUB=""; [ -f inputs/subs.ass ] && SUB=",subtitles=inputs/subs.ass"
 ffmpeg -y -i out/video-only.mp4 -i inputs/narration.mp3 \
   -filter_complex "[1:a]loudnorm=I=-16:TP=-1.5:LRA=11[a]" \
   -map 0:v -map "[a]" -vf "null$SUB" \
-  -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 160k \
+  -c:v libx264 -crf 18 -preset "$PRESET" -c:a aac -b:a 160k \
   -shortest -movflags +faststart out/final.mp4
 
 # Checks: exactly one audio stream, resolution >= 720HD.

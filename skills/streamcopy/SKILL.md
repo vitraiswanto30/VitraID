@@ -29,3 +29,9 @@ for the copied streams.
 Stream copy cannot change resolution, codec, speed, volume or filters;
 any of those require re-encoding that stream. Cuts land on keyframes —
 expect up to a GOP of drift at cut points.
+
+## Fast render
+Stream copy is the fastest render there is: no decode/encode at all.
+Default to `-c copy` for concat/remux/trim/upload copies, and copy the
+unchanged stream (`-c:a copy` or `-c:v copy`) when only one stream is
+filtered. Verify identity by stream md5 instead of re-rendering.
