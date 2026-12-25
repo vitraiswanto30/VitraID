@@ -3,7 +3,7 @@
 # Usage: generate-clips.sh <prompts-file> <out-dir> [aspect]
 set -euo pipefail
 PROMPTS="${1:?}"; OUT="${2:?}"; ASPECT="${3:-9:16}"
-MODEL="${VIDEO_MODEL:-clod/google-veo-3-1-lite}"
+MODEL="${VIDEO_MODEL:-clod/seedance-1-0-pro-fast}"
 [ -z "${VIDEO_API_KEY:-}" ] && { echo "::error::VIDEO_API_KEY secret belum dipasang (key CLōD)"; exit 1; }
 mkdir -p "$OUT"; i=0
 while IFS= read -r prompt; do
