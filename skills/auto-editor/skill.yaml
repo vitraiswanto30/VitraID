@@ -1,0 +1,5 @@
+name: "auto-editor"
+title: "Auto Editor"
+description: "Cut silence and dead air from long recordings automatically, keeping loud sections at normal speed."
+category: "Media"
+include_in_prompt: false

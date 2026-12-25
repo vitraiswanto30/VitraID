@@ -1,0 +1,5 @@
+name: "faster-whisper"
+title: "faster-whisper Transcription"
+description: "Transcribe narration and final mixes locally for the doubled-audio gate and subtitle timing, in Indonesian or English."
+category: "Media"
+include_in_prompt: false

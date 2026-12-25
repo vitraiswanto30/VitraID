@@ -1,0 +1,5 @@
+name: "piper"
+title: "Piper Local TTS"
+description: "Generate offline narration with the Piper neural text-to-speech engine, per segment, without an API key."
+category: "Media"
+include_in_prompt: false

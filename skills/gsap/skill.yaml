@@ -1,0 +1,5 @@
+name: "gsap"
+title: "GSAP Animation"
+description: "Build seekable GSAP timelines for HTML video, hooks, captions and overlays that render frame by frame."
+category: "Media"
+include_in_prompt: false
