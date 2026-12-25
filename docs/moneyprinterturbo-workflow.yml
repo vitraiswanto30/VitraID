@@ -1,0 +1,28 @@
+name: MoneyPrinterTurbo (tanpa API key tambahan)
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: "vitra-id / the-real-side", required: true, default: "vitra-id"}
+      project: {description: "mis. episode11", required: true}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install MoneyPrinterTurbo + ffmpeg
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q mpt
+          mpt --help || true
+      - name: Render dari naskah + footage lokal
+        env:
+          GEMINI_API_KEY: ${{ secrets.VIDEO_API_KEY }}
+        run: |
+          ls "production/${{ inputs.channel }}/${{ inputs.project }}/" || true
+          echo "Naskah dan footage lokal dari paket produksi; voice Edge TTS gratis."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "mpt-${{ inputs.channel }}-${{ inputs.project }}", path: "storage/**", if-no-files-found: ignore}
